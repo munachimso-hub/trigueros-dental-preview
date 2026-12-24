@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trigueros Dental — Implants &amp; Smile Makeover Consultation</title>
+  <style>
+    :root {
+      --navy: #14283E;
+      --slate: #334155;
+      --gold: #B89352;
+      --gold-soft: #F7F2E8;
+      --bg: #F9F8F6;
+      --surface: #FFFFFF;
+      --border: #E5E1D8;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--slate); line-height: 1.6; padding-bottom: 92px; }
+
+    .preview-bar {
+      background: #F1ECE1; color: #5C4B28; text-align: center; font-size: 0.75rem;
+      font-weight: 600; padding: 7px 12px; letter-spacing: 0.3px; border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      background: var(--surface); color: var(--navy); padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 0.96rem; letter-spacing: 0.4px; }
+    .brand span { color: var(--gold); }
+    .call-btn {
+      background: var(--navy); color: #FFFFFF; text-decoration: none;
+      padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.83rem;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, rgba(20,40,62,0.82) 0%, rgba(29,53,80,0.74) 100%), url('hero.jpg') center/cover no-repeat, #14283E;
+      color: #FFFFFF; padding: 56px 20px 60px; text-align: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,0.14); color: #F8F4EC;
+      border: 1px solid rgba(255,255,255,0.28); padding: 5px 14px; border-radius: 99px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.4px; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; max-width: 540px; margin: 0 auto 14px; }
+    .hero p { color: #E2E8F0; max-width: 500px; margin: 0 auto 22px; font-size: 0.96rem; }
+    .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy); text-decoration: none;
+      padding: 12px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.14); color: #FFFFFF; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.32); padding: 12px 18px; border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem;
+    }
+
+    .container { max-width: 540px; margin: 0 auto; padding: 0 18px; }
+
+    .note-strip {
+      margin: 22px 0 14px; padding: 14px 16px; background: #F3EFE6;
+      border-left: 3px solid var(--gold); border-radius: 8px;
+      font-size: 0.88rem; color: var(--navy);
+    }
+
+    .card {
+      background: var(--surface); margin: 0 auto 28px; border-radius: 14px;
+      padding: 26px 22px; box-shadow: 0 8px 24px rgba(20,40,62,0.06);
+      border: 1px solid var(--border);
+    }
+    .card h2 { font-size: 1.22rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin: 16px 0 8px; display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt {
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px 10px;
+      text-align: center; cursor: pointer; font-weight: 500; font-size: 0.87rem;
+      transition: all 0.15s ease; background: var(--surface); color: var(--slate);
+    }
+    .opt[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--navy); font-weight: 600; }
+
+    .result-box {
+      margin-top: 18px; background: #F8F6F1; border-left: 3px solid var(--gold);
+      padding: 14px 16px; border-radius: 6px;
+    }
+    .result-title { font-size: 1.08rem; font-weight: 700; color: var(--navy); }
+    .result-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .result-note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+    input, select, button.submit {
+      width: 100%; padding: 12px 14px; border-radius: 8px; margin-top: 10px; font-size: 0.94rem;
+    }
+    input, select { border: 1px solid #CBD5E1; background: var(--surface); color: var(--slate); }
+    button.submit {
+      background: var(--navy); color: #FFFFFF; border: none; font-weight: 700;
+      cursor: pointer; margin-top: 14px;
+    }
+    button.submit:hover { background: #1E3A5F; }
+    .form-status {
+      display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: #F3EFE6; color: var(--navy); font-size: 0.85rem; line-height: 1.5;
+    }
+
+    .media-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden;
+    }
+    .media-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .media-card figcaption {
+      padding: 10px 14px; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border);
+    }
+
+    .section { margin: 28px 0; }
+    .section-title { font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+    .step-list { display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .step-num { color: var(--gold); font-weight: 700; font-size: 0.92rem; min-width: 24px; padding-top: 2px; }
+    .step strong { display: block; color: var(--navy); font-size: 0.93rem; margin-bottom: 2px; }
+    .step p { font-size: 0.85rem; color: var(--muted); }
+
+    .faq { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 16px; }
+    .faq-item { padding: 12px 0; border-bottom: 1px solid #EFECE6; font-size: 0.88rem; color: var(--navy); font-weight: 500; }
+    .faq-item:last-child { border-bottom: none; }
+
+    .footer {
+      text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 28px;
+      padding: 20px 18px 0; border-top: 1px solid var(--border); line-height: 1.65;
+    }
+    .disclaimer { max-width: 480px; margin: 12px auto 0; font-size: 0.72rem; color: #7C8794; }
+
+    .mobile-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 14px; display: flex; gap: 10px;
+      box-shadow: 0 -6px 20px rgba(20,40,62,0.08);
+    }
+    .mobile-cta a {
+      flex: 1; text-align: center; text-decoration: none; padding: 11px 12px;
+      border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+    }
+    .mobile-cta .cta-primary { background: var(--navy); color: #FFFFFF; }
+    .mobile-cta .cta-secondary { background: var(--gold-soft); color: var(--navy); border: 1px solid var(--gold); }
+    @media (min-width: 768px) {
+      body { padding-bottom: 48px; }
+      .mobile-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-bar">INDEPENDENT CONCEPT PREVIEW · NOT AN OFFICIAL WEBSITE</div>
+
+  <header class="topbar">
+    <div class="brand">TRIGUEROS <span>DENTAL</span></div>
+    <a href="#callback-card" class="call-btn">Request Visit</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Implants &amp; Cosmetic Dentistry · Miami</div>
+    <h1>Great smiles aren't just born, they're made.</h1>
+    <p>Explore implant, restorative, and smile makeover consultations with Dr. Rodolfo Trigueros, D.M.D., M.D.S. — in English or Español.</p>
+    <div class="hero-actions">
+      <a href="#callback-card" class="btn-primary">Request Consultation</a>
+      <a href="https://triguerosdental.com/" target="_blank" rel="noopener" class="btn-secondary">Main Practice Site</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="note-strip">
+      30+ years of clinical experience, implant fellowship training, and calm bilingual guidance.
+    </div>
+
+    <section class="card" id="callback-card">
+      <h2>Treatment &amp; Reconstruction Guide</h2>
+      <p class="sub">Select a focus area and preferred language to preview consultation scope before requesting a callback.</p>
+
+      <span class="label">1. Area of Interest</span>
+      <div class="grid" id="treatments" role="group" aria-label="Treatment options">
+        <button type="button" class="opt" aria-pressed="true" data-label="Dental Implants" data-scope="Implant &amp; biomaterial evaluation" data-pacing="Staged clinical plan (confirmed at exam)">Dental Implants</button>
+        <button type="button" class="opt" aria-pressed="false" data-label="Full Mouth Reconstruction" data-scope="Comprehensive bite &amp; oral rehabilitation" data-pacing="Phased specialist plan after imaging">Full Mouth Reconstruction</button>
+        <button type="button" class="opt" aria-pressed="false" data-label="Porcelain Veneers" data-scope="Esthetic smile design &amp; coverage" data-pacing="Multi-visit planning (confirmed at exam)">Porcelain Veneers</button>
+        <button type="button" class="opt" aria-pressed="false" data-label="Smile Makeover &amp; Invisalign" data-scope="Alignment, crowns &amp; coordinated esthetics" data-pacing="Tailored timeline after exam">Smile Makeover &amp; Invisalign</button>
+      </div>
+
+      <span class="label">2. Preferred Consultation Language</span>
+      <div class="grid" id="langs" role="group" aria-label="Consultation language">
+        <button type="button" class="opt" aria-pressed="true" data-lang="English">English</button>
+        <button type="button" class="opt" aria-pressed="false" data-lang="Español">Español</button>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-title" id="scopeOut">Dental Implants · Implant &amp; biomaterial evaluation</div>
+        <div class="result-meta" id="metaOut">Pacing: Staged clinical plan (confirmed at exam) · Language: English</div>
+        <div class="result-note">Case suitability, PRF/PMP/BMP options, and fees are determined directly with Dr. Trigueros after an in-person exam.</div>
+      </div>
+
+      <form id="leadForm">
+        <input type="text" id="patientName" placeholder="Your Full Name" required />
+        <input type="tel" id="patientPhone" placeholder="Phone Number" required />
+        <select id="contactPref">
+          <option value="Phone call">Preferred contact: Phone call</option>
+          <option value="Text message">Preferred contact: Text message</option>
+        </select>
+        <button type="submit" class="submit">Request Consultation Callback</button>
+      </form>
+      <div class="form-status" id="formStatus" role="status"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Practice &amp; consultation atmosphere</div>
+      <figure class="media-card">
+        <img src="hero.jpg" alt="Warm editorial consultation lounge concept" loading="lazy" />
+        <figcaption>Concept visual only — swap for authorized Trigueros Dental clinic and case photography upon approval.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <div class="section-title">What to expect at your consultation</div>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <strong>Review history &amp; goals</strong>
+            <p>Discuss prior dental work, comfort preferences, and what you want to restore.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <strong>Evaluate clinical options</strong>
+            <p>Review implant, crown, veneer, or full-reconstruction paths with transparent trade-offs.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <strong>Plan next steps</strong>
+            <p>Confirm visit pacing, regenerative options, and fees before committing to care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Good questions to ask</div>
+      <div class="faq">
+        <div class="faq-item">Am I a candidate for implants or full-mouth reconstruction?</div>
+        <div class="faq-item">How do PRF, PMP, or BMP options fit my case?</div>
+        <div class="faq-item">How many visits should I expect from exam to completion?</div>
+        <div class="faq-item">Can we review the full plan in English or Español?</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Trigueros Dental</strong><br />
+      Miami, FL · contact@triguerosdental.com
+      <p class="disclaimer">
+        This independent concept preview is not an official Trigueros Dental website and has not been approved by the practice. Treatment suitability, availability, fees, and outcomes must be confirmed directly with the dental team. This page does not provide medical advice.
+      </p>
+    </footer>
+  </main>
+
+  <nav class="mobile-cta" aria-label="Quick actions">
+    <a href="#callback-card" class="cta-primary">Request Consultation</a>
+    <a href="https://triguerosdental.com/" target="_blank" rel="noopener" class="cta-secondary">Official Site</a>
+  </nav>
+
+  <script>
+    const FORM_ENDPOINT = "";
+    const FALLBACK_CONTACT = "contact@triguerosdental.com";
+
+    const treatmentButtons = Array.from(document.querySelectorAll("#treatments .opt"));
+    const langButtons = Array.from(document.querySelectorAll("#langs .opt"));
+    const scopeOut = document.getElementById("scopeOut");
+    const metaOut = document.getElementById("metaOut");
+    const statusBox = document.getElementById("formStatus");
+
+    let selectedTreatment = treatmentButtons[0].dataset;
+    let selectedLang = langButtons[0].dataset.lang;
+
+    function renderSelection() {
+      scopeOut.textContent = `${selectedTreatment.label} · ${selectedTreatment.scope}`;
+      metaOut.textContent = `Pacing: ${selectedTreatment.pacing} · Language: ${selectedLang}`;
+    }
+
+    treatmentButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        treatmentButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        selectedTreatment = btn.dataset;
+        renderSelection();
+      });
+    });
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        langButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        selectedLang = btn.dataset.lang;
+        renderSelection();
+      });
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("patientName").value.trim(),
+        phone: document.getElementById("patientPhone").value.trim(),
+        contactPreference: document.getElementById("contactPref").value,
+        areaOfInterest: selectedTreatment.label,
+        language: selectedLang
+      };
+
+      statusBox.style.display = "block";
+
+      if (!FORM_ENDPOINT) {
+        statusBox.textContent =
+          `Preview mode only: this form is not connected to a live inbox yet. For real inquiries, coordinate routing directly through ${FALLBACK_CONTACT}.`;
+        return;
+      }
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Request failed");
+        e.target.reset();
+        statusBox.textContent = "Callback request sent. The office team will follow up using your preferred channel.";
+      } catch (_) {
+        statusBox.textContent =
+          `Unable to submit automatically right now. Please reach out via ${FALLBACK_CONTACT}.`;
+      }
+    });
+
+    renderSelection();
+  </script>
+</body>
+</html>
